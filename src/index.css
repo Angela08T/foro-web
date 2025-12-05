@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@layer base {
+  /* Modo Oscuro (por defecto) */
+  body.dark-mode {
+    background: linear-gradient(135deg, #1a2f3a 0%, #2C6975 100%);
+    background-attachment: fixed;
+    color: #E0ECDE;
+  }
+
+  /* Modo Claro */
+  body.light-mode {
+    background: linear-gradient(135deg, #F0F8FF 0%, #E0F6FF 50%, #CDE0C9 100%);
+    background-attachment: fixed;
+    color: #1a2f3a;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer components {
+  /* Glass effect - Modo Oscuro */
+  body.dark-mode .glass-effect {
+    background: rgba(15, 35, 45, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(104, 178, 160, 0.3);
+  }
+
+  /* Glass effect - Modo Claro */
+  body.light-mode .glass-effect {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(104, 178, 160, 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Glass card - Modo Oscuro */
+  body.dark-mode .glass-card {
+    background: rgba(20, 40, 50, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 1rem;
+    border: 1px solid rgba(104, 178, 160, 0.25);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  }
+
+  /* Glass card - Modo Claro */
+  body.light-mode .glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 1rem;
+    border: 1px solid rgba(104, 178, 160, 0.3);
+    box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.15);
+  }
+
+  /* Botón primario - Modo Oscuro */
+  body.dark-mode .btn-primary {
+    background: linear-gradient(135deg, #68B2A0 0%, #5A9D8C 100%);
+    color: #0f1f27;
+    font-weight: 600;
+    padding: 0.625rem 1.5rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s;
+    border: 1px solid rgba(104, 178, 160, 0.4);
+    box-shadow: 0 4px 12px rgba(104, 178, 160, 0.3);
+  }
+
+  /* Botón primario - Modo Claro */
+  body.light-mode .btn-primary {
+    background: linear-gradient(135deg, #68B2A0 0%, #5A9D8C 100%);
+    color: white;
+    font-weight: 600;
+    padding: 0.625rem 1.5rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s;
+    border: 1px solid rgba(104, 178, 160, 0.4);
+    box-shadow: 0 4px 12px rgba(104, 178, 160, 0.3);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #5A9D8C 0%, #4D8879 100%);
+    box-shadow: 0 6px 20px rgba(104, 178, 160, 0.5);
+    transform: translateY(-2px);
+  }
+
+  /* Botón glass - Modo Oscuro */
+  body.dark-mode .btn-glass {
+    background: rgba(104, 178, 160, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(104, 178, 160, 0.3);
+    color: #CDE0C9;
+    font-weight: 500;
+    padding: 0.625rem 1.5rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s;
+  }
+
+  /* Botón glass - Modo Claro */
+  body.light-mode .btn-glass {
+    background: rgba(104, 178, 160, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(104, 178, 160, 0.25);
+    color: #2C6975;
+    font-weight: 500;
+    padding: 0.625rem 1.5rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s;
+  }
+
+  .btn-glass:hover {
+    background: rgba(104, 178, 160, 0.25);
+    border-color: rgba(104, 178, 160, 0.5);
+  }
+}
+
+/* Scrollbar personalizado - Modo Oscuro */
+body.dark-mode ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+body.dark-mode ::-webkit-scrollbar-track {
+  background: rgba(20, 40, 50, 0.5);
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+  background: rgba(104, 178, 160, 0.6);
+  border-radius: 4px;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+  background: rgba(104, 178, 160, 0.8);
+}
+
+/* Scrollbar personalizado - Modo Claro */
+body.light-mode ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+body.light-mode ::-webkit-scrollbar-track {
+  background: rgba(224, 236, 222, 0.3);
+}
+
+body.light-mode ::-webkit-scrollbar-thumb {
+  background: rgba(104, 178, 160, 0.5);
+  border-radius: 4px;
+}
+
+body.light-mode ::-webkit-scrollbar-thumb:hover {
+  background: rgba(104, 178, 160, 0.7);
+}
